@@ -1,0 +1,60 @@
+name: Android-App bauen
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: APK bauen
+        run: |
+          chmod +x gradlew
+          set -o pipefail
+          ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee build.log
+
+      - name: Als Release bereitstellen
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk Sucher.apk
+          gh release delete neueste --yes --cleanup-tag || true
+          gh release create neueste Sucher.apk \
+            --title "Sucher – neueste Version" \
+            --notes "Automatisch gebaut aus ${GITHUB_SHA::7}. Tippe auf Sucher.apk, lade die Datei herunter und installiere sie." \
+            --latest
+
+      - name: Build-Bericht speichern
+        if: always()
+        run: |
+          mkdir -p /tmp/report
+          if [ -f build.log ]; then tail -c 300000 build.log > /tmp/report/build.log; else echo "kein Log" > /tmp/report/build.log; fi
+          echo "${{ job.status }} ${GITHUB_SHA}" > /tmp/report/status.txt
+          git config user.name "sucher-build"
+          git config user.email "sucher-build@users.noreply.github.com"
+          git checkout --orphan build-logs
+          git rm -rf --quiet . || true
+          git clean -fdx --quiet || true
+          cp /tmp/report/status.txt /tmp/report/build.log .
+          git add status.txt build.log
+          git commit --quiet -m "Build ${GITHUB_SHA::7}: ${{ job.status }}"
+          git push --quiet -f origin build-logs
