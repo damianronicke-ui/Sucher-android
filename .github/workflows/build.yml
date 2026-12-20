@@ -3,9 +3,6 @@ name: Android-App bauen
 on:
   push:
     branches: [ main ]
-    paths-ignore:
-      - 'tagwerk/**'
-      - '.github/workflows/tagwerk.yml'
   workflow_dispatch:
 
 permissions:
@@ -40,6 +37,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk Sucher.apk
+          gh release delete tagwerk-neueste --yes --cleanup-tag || true
           gh release delete neueste --yes --cleanup-tag || true
           gh release create neueste Sucher.apk \
             --title "Sucher – neueste Version" \
