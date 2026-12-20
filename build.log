@@ -1,0 +1,50 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.9/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :tagwerk:preBuild UP-TO-DATE
+> Task :tagwerk:preDebugBuild UP-TO-DATE
+> Task :tagwerk:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :tagwerk:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :tagwerk:generateDebugResValues
+> Task :tagwerk:checkDebugAarMetadata
+> Task :tagwerk:mapDebugSourceSetPaths
+> Task :tagwerk:generateDebugResources
+> Task :tagwerk:packageDebugResources
+> Task :tagwerk:mergeDebugResources
+> Task :tagwerk:createDebugCompatibleScreenManifests
+> Task :tagwerk:extractDeepLinksDebug
+> Task :tagwerk:parseDebugLocalResources
+> Task :tagwerk:processDebugMainManifest
+> Task :tagwerk:processDebugManifest
+> Task :tagwerk:javaPreCompileDebug
+> Task :tagwerk:mergeDebugShaders
+> Task :tagwerk:compileDebugShaders NO-SOURCE
+> Task :tagwerk:generateDebugAssets UP-TO-DATE
+> Task :tagwerk:mergeDebugAssets
+> Task :tagwerk:processDebugManifestForPackage
+> Task :tagwerk:compressDebugAssets
+> Task :tagwerk:desugarDebugFileDependencies
+> Task :tagwerk:mergeDebugStartupProfile
+> Task :tagwerk:mergeDebugJniLibFolders
+> Task :tagwerk:checkDebugDuplicateClasses
+> Task :tagwerk:processDebugResources
+> Task :tagwerk:mergeDebugNativeLibs NO-SOURCE
+> Task :tagwerk:stripDebugDebugSymbols NO-SOURCE
+> Task :tagwerk:validateSigningDebug
+> Task :tagwerk:writeDebugAppMetadata
+> Task :tagwerk:mergeLibDexDebug
+> Task :tagwerk:writeDebugSigningConfigVersions
+> Task :tagwerk:mergeExtDexDebug
+> Task :tagwerk:compileDebugKotlin
+> Task :tagwerk:compileDebugJavaWithJavac NO-SOURCE
+> Task :tagwerk:dexBuilderDebug
+> Task :tagwerk:mergeDebugGlobalSynthetics
+> Task :tagwerk:processDebugJavaRes
+> Task :tagwerk:mergeProjectDexDebug
+> Task :tagwerk:mergeDebugJavaResource
+> Task :tagwerk:packageDebug
+> Task :tagwerk:createDebugApkListingFileRedirect
+> Task :tagwerk:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797770717627.json
+
+BUILD SUCCESSFUL in 31s
+34 actionable tasks: 34 executed
