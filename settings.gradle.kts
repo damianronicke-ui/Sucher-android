@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "Sucher"
-include(":app")
+include(":app", ":tagwerk")

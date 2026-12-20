@@ -3,6 +3,9 @@ name: Android-App bauen
 on:
   push:
     branches: [ main ]
+    paths-ignore:
+      - 'tagwerk/**'
+      - '.github/workflows/tagwerk.yml'
   workflow_dispatch:
 
 permissions:
